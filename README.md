@@ -2,12 +2,15 @@
 
 JobPilot matches a candidate's profile against tens of thousands of job postings, explains **why** each job is a fit, learns from the candidate's accept / reject / skip feedback, and generates a tailored resume and cover letter for any job with Claude.
 
-**Live demo:** https://jobpilot-bax423-final-839731102906.us-west1.run.app
+**[Try the interactive demo](https://raw.githack.com/xfeng25/jobpilot-bax423-final/main/demo/index.html)** · [Download the offline HTML](https://github.com/xfeng25/jobpilot-bax423-final/raw/refs/heads/main/demo/index.html)
+
+If GitHack shows a preview notice, select **Open the page**. The demo runs entirely in your browser with four fictional profiles and 56 sample openings. It uses local scoring and document templates. No uploads, API keys or backend are needed. Refresh to reset.
+
 Pick a demo persona at the top right (for example *Marcus — New Grad*), open **Jobs** and click **Find Matching Jobs**.
 
 ![Ranked job matches with an explainable score breakdown](docs/screenshot-jobs.png)
 
-## What it does
+## Full project features
 
 - **Profile intake**: pick a demo persona, fill in a profile, or upload a PDF resume (parsed with Claude).
 - **Search 30,000 postings** from a Kaggle job-postings snapshot, enriched with live postings from the Adzuna API.
@@ -59,13 +62,13 @@ Everything works without API keys: resume generation falls back to templates and
 
 ### Data
 
-The repository includes `data/jobs_sample.csv`, a 2,000-posting sample, so the app runs out of the box. The live demo uses the full 30,000-posting snapshot from [Techmap's job postings datasets on Kaggle](https://www.kaggle.com/techmap). To use the full data, download it, save it as `data/jobs.csv` (or set `KAGGLE_CSV` to its path; JSONL files are supported too) and restart.
+The repository includes `data/jobs_sample.csv`, a 2,000-posting sample, so the app runs out of the box. The original project used the full 30,000-posting snapshot from [Techmap's job postings datasets on Kaggle](https://www.kaggle.com/techmap). To use the full data, download it, save it as `data/jobs.csv` (or set `KAGGLE_CSV` to its path; JSONL files are supported too) and restart.
 
 Many postings don't list salary, visa sponsorship, company size or required years. JobPilot shows those as *Not listed* / *Unknown*, gives them a small ranking penalty, and prefers API-enriched postings when available.
 
-## Deploy
+## Full application deployment
 
-`Dockerfile` builds a container for Google Cloud Run (`gcloud run deploy --source .`); `render.yaml` deploys to Render. Set the API keys as environment variables on the service.
+`Dockerfile` builds a container for Google Cloud Run (`gcloud run deploy --source .`); `render.yaml` deploys to Render. Keep any paid endpoints private. The public demo uses only `demo/index.html`.
 
 ## About this project
 
