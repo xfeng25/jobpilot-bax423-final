@@ -1,8 +1,6 @@
 name: Publish offline JobPilot demo
+# Enable Pages with GitHub Actions as source before running manually.
 on:
-  push:
-    branches: [main]
-    paths: ['demo/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,8 +17,6 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: demo
